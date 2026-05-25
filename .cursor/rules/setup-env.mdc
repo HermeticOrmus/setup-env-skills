@@ -1,0 +1,42 @@
+---
+description: Set up a project's development environment. Check requirements, install runtime and dependencies, configure, verify with a working first run, document.
+alwaysApply: false
+---
+
+# Setup environment
+
+A protocol for setting up a project's development environment from a bare clone to a working first run. Apply when setting up, onboarding onto, or reproducing an environment.
+
+**Tradeoff**: bias toward verifying each step over assuming it worked. For a project set up recently, use judgment.
+
+## 1. Check requirements
+
+- Read the project's own docs and version files: `README`, `.tool-versions`, `engines`, `python_requires`, `go.mod`, `Cargo.toml`.
+- Note the required runtime and version. A version mismatch is the most common setup failure.
+- Note system-level dependencies and compare against what is installed. Report gaps first.
+
+## 2. Install the runtime and package manager
+
+- Install the version the project asks for, not the latest.
+- Prefer a version manager (`nvm`, `pyenv`, `rbenv`, `rustup`) over a system-wide install.
+- Use the package manager the lockfile implies (`pnpm-lock.yaml` means `pnpm`, `poetry.lock` means `poetry`).
+
+## 3. Install dependencies
+
+- Install from the lockfile (`npm ci`, `poetry install`) so the graph matches the committed one.
+- For Python, create an isolated virtualenv first.
+- If install fails, read the first error, not the last.
+
+## 4. Configure environment and config files
+
+- Copy `.env.example` to `.env` and fill every variable.
+- Generate local secrets the project needs. Do not commit secrets or invent placeholder secret values.
+
+## 5. Verify with a working first run
+
+- Build, test, then start. Observe behavior: hit the health endpoint, load a page, run the CLI with `--help`.
+- If a step fails, trace it to the earlier step it came from and fix that, not the symptom.
+
+## 6. Document what was done
+
+- Record the exact steps, the non-obvious gotchas, and the common-command set (build, test, run, lint).
