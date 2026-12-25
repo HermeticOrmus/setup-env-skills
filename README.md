@@ -48,7 +48,7 @@ Full protocol: [`CLAUDE.md`](CLAUDE.md). Worked setups: [`EXAMPLES.md`](EXAMPLES
 claude plugin install setup-env --marketplace HermeticOrmus/setup-env-skills
 ```
 
-This adds the repository as a plugin marketplace and installs its one plugin, `setup-env`, which carries the skill in [`skills/setup-env/`](skills/setup-env/). The skill loads as `/setup-env:setup-env`. The one-step form needs Claude Code 2.1.275 or later. On an older version, use two steps:
+This adds the repository as a plugin marketplace and installs its one plugin, `setup-env`, which carries the skill in [`skills/setup-env/`](skills/setup-env/). The skill loads as `/setup-env:setup-env`. The one-step form needs Claude Code 2.1.292 or later. On an older version, use two steps:
 
 ```bash
 claude plugin marketplace add HermeticOrmus/setup-env-skills
