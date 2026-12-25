@@ -1,0 +1,15 @@
+{
+  "name": "setup-env-skills",
+  "description": "One plugin: the setup-env skill for Claude Code.",
+  "owner": {
+    "name": "HermeticOrmus",
+    "url": "https://github.com/HermeticOrmus"
+  },
+  "plugins": [
+    {
+      "name": "setup-env",
+      "source": "./",
+      "description": "Set up a project's development environment: check requirements, install the runtime and dependencies from the lockfile, configure env and config, verify with a first run, and document the steps."
+    }
+  ]
+}

@@ -15,6 +15,10 @@
   <img src="https://img.shields.io/badge/Claude_Code-aa8142?style=flat-square&logo=anthropic&logoColor=white" alt="Claude Code" />
 </p>
 
+<p align="center">
+  Install in one line: <code>claude plugin install setup-env --marketplace HermeticOrmus/setup-env-skills</code>. More ways in <a href="#install">Install</a>.
+</p>
+
 ---
 
 ## The problem
@@ -38,6 +42,43 @@ Full protocol: [`CLAUDE.md`](CLAUDE.md). Worked setups: [`EXAMPLES.md`](EXAMPLES
 
 ## Install
 
+### One line, as a Claude Code plugin
+
+```bash
+claude plugin install setup-env --marketplace HermeticOrmus/setup-env-skills
+```
+
+This adds the repository as a plugin marketplace and installs its one plugin, `setup-env`, which carries the skill in [`skills/setup-env/`](skills/setup-env/). The skill loads as `/setup-env:setup-env`. The one-step form needs Claude Code 2.1.292 or later. On an older version, use two steps:
+
+```bash
+claude plugin marketplace add HermeticOrmus/setup-env-skills
+claude plugin install setup-env@setup-env-skills
+```
+
+Check what was installed:
+
+```bash
+claude plugin details setup-env
+```
+
+### One line, with the `skills` CLI
+
+The [`skills`](https://skills.sh/docs) CLI of the open agent skills ecosystem reads the same `skills/` directory. List what the repository offers, then install the skill for Claude Code into the current project:
+
+```bash
+npx skills add HermeticOrmus/setup-env-skills --list
+npx skills add HermeticOrmus/setup-env-skills --skill setup-env -a claude-code -y
+```
+
+### Manual copy, as the fallback
+
+Copy the skill folder into your personal skills directory:
+
+```bash
+git clone https://github.com/HermeticOrmus/setup-env-skills.git
+mkdir -p ~/.claude/skills && cp -r setup-env-skills/skills/setup-env ~/.claude/skills/
+```
+
 ### As a project CLAUDE.md
 
 Drop [`CLAUDE.md`](CLAUDE.md) at the root of your repository. Claude Code picks it up automatically. Merge with existing project instructions if any.
@@ -46,16 +87,12 @@ Drop [`CLAUDE.md`](CLAUDE.md) at the root of your repository. Claude Code picks 
 curl -o CLAUDE.md https://raw.githubusercontent.com/HermeticOrmus/setup-env-skills/main/CLAUDE.md
 ```
 
-### As a Claude Code skill
-
-The same content is packaged as a skill under [`skills/setup-env/`](skills/setup-env/) for `~/.claude/skills/`. See the `SKILL.md` inside for installation.
-
 ### As a `/setup-env` slash command
 
 Save [`CLAUDE.md`](CLAUDE.md) as a command file so you can invoke the protocol on demand:
 
 ```bash
-curl -o ~/.claude/commands/setup-env.md https://raw.githubusercontent.com/HermeticOrmus/setup-env-skills/main/CLAUDE.md
+mkdir -p ~/.claude/commands && curl -o ~/.claude/commands/setup-env.md https://raw.githubusercontent.com/HermeticOrmus/setup-env-skills/main/CLAUDE.md
 ```
 
 Then run `/setup-env` in any Claude Code session to apply the protocol to the current project.

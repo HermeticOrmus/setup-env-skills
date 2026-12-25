@@ -1,0 +1,12 @@
+{
+  "name": "setup-env",
+  "description": "Set up a project's development environment: check requirements, install the runtime and dependencies from the lockfile, configure env and config, verify with a first run, and document the steps.",
+  "author": {
+    "name": "HermeticOrmus",
+    "url": "https://github.com/HermeticOrmus"
+  },
+  "homepage": "https://github.com/HermeticOrmus/setup-env-skills",
+  "repository": "https://github.com/HermeticOrmus/setup-env-skills",
+  "license": "MIT",
+  "keywords": ["setup", "environment", "onboarding", "skills"]
+}
